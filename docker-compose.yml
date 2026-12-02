@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      # Permite mudar a porta local sem editar este arquivo.
+      - "${APP_PORT:-8501}:8501"
+    init: true
+    restart: unless-stopped

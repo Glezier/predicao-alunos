@@ -1,0 +1,14 @@
+# Identidade visual compartilhada pelos componentes nativos do Streamlit.
+[theme]
+base = "light"
+primaryColor = "#1D4ED8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EFF6FF"
+textColor = "#172B4D"
+linkColor = "#1D4ED8"
+borderColor = "#CBDCF2"
+font = "sans-serif"
+baseRadius = "large"
+buttonRadius = "large"
+showWidgetBorder = true
+chartCategoricalColors = ["#2563EB", "#0891B2", "#60A5FA", "#1E40AF", "#38BDF8"]

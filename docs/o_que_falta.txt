@@ -1,0 +1,40 @@
+CHECKLIST DO PROJETO — atualizado em 27/11/2026
+
+CONCLUÍDO
+[x] Preparação dos dados e separação de treino, validação e teste por escola.
+[x] Comparação de Dummy, Ridge, Random Forest e MLP; seleção documentada do Ridge.
+[x] Exportação das métricas de treinamento, validação, teste e busca de hiperparâmetros.
+[x] Exportação dos diagnósticos e curvas de perda das duas MLPs.
+[x] Análise de valores extremos e relações entre entradas e alvo no treino.
+[x] Cálculo e exportação da faixa empírica com cinco divisões por escola.
+[x] Conferência da faixa no teste: raio de 72,89 pontos, largura de 145,77
+    pontos e cobertura observada de 90,11% em 17.936 estudantes; sem garantia
+    de cobertura individual ou ajuste da largura com base no teste.
+[x] Persistência do pipeline e verificação das previsões após recarga.
+[x] Aplicação com formulário, validação, fatores relevantes e visual azul e branco.
+[x] Tabela de níveis do Saeb e identificação da faixa correspondente à estimativa.
+[x] Médias ponderadas por idade e capital/interior, com alternativa para grupos pequenos.
+[x] Testes automatizados de formulário e correspondência das previsões.
+[x] Corrigir o Dockerfile para instalar as versões do requirements.txt.
+[x] Criar .dockerignore para excluir microdados, .venv e arquivos desnecessários.
+[x] Deixar claro no site que os dados são apenas do Maranhão.
+[x] Integrar models/incerteza_ridge.json à interface e testar os limites exibidos,
+    esclarecendo que a faixa não é confiança individual garantida.
+    A especificação pede confiança/probabilidade, mas não determina um método.
+[x] Mover o notebook para notebooks/ ou organizar o treinamento em src/,
+    ajustando os caminhos e verificando a reprodução.
+[x] Criar README com instalação, execução local/Docker, testes, fonte dos dados,
+    reprodução do treinamento e espaço para os links da aplicação e do vídeo.
+[x] Confirmar e registrar os termos de uso/licença dos microdados.
+[x] Escolher a hospedagem, realizar o deploy e testar a versão publicada (bônus).
+[x] Validar build, inicialização, formulário e previsões pelo Docker.
+[x] Criar botao de preenchimento automatico aleatorio dos dados para testes
+
+PRÓXIMOS PASSOS
+[ ] Preparar capturas e informações de arquitetura para a equipe do artigo.
+[ ] Gravar o vídeo de demonstração de até cinco minutos.
+[ ] Revisar arquivos, links, acesso ao repositório e checklist da disciplina
+    antes da entrega prevista para 03/12/2026.
+
+MELHORIAS OPCIONAIS
+[ ] Ampliar as referências para localização urbana/rural da escola.

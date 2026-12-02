@@ -1,0 +1,11 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Bases de dados
+data/
+
+# Arquivos temporários do Python e Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

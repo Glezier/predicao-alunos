@@ -1,0 +1,9 @@
+params,MAE_medio_cv,desvio_MAE_cv
+"{'modelo': Ridge(), 'modelo__alpha': 0.1}",35.28915411358692,0.1579214218574511
+"{'modelo': Ridge(), 'modelo__alpha': 1.0}",35.28918463587684,0.15794444806293317
+"{'modelo': Ridge(), 'modelo__alpha': 10.0}",35.28953294960829,0.1581935938886745
+"{'modelo': Ridge(), 'modelo__alpha': 100.0}",35.29556687817699,0.16001890273860156
+"{'modelo': RandomForestRegressor(n_estimators=200, n_jobs=1, random_state=42), 'modelo__max_depth': 6, 'modelo__min_samples_leaf': 20}",35.682524994418706,0.1504894130987799
+"{'modelo': RandomForestRegressor(n_estimators=200, n_jobs=1, random_state=42), 'modelo__max_depth': 6, 'modelo__min_samples_leaf': 50}",35.693174588531114,0.14773629874795896
+"{'modelo': RandomForestRegressor(n_estimators=200, n_jobs=1, random_state=42), 'modelo__max_depth': 12, 'modelo__min_samples_leaf': 20}",35.32286578808965,0.14427040200635796
+"{'modelo': RandomForestRegressor(n_estimators=200, n_jobs=1, random_state=42), 'modelo__max_depth': 12, 'modelo__min_samples_leaf': 50}",35.35834754215858,0.1301497483722727

@@ -1,0 +1,3 @@
+etapa,loss_final,iteracoes,limite_iteracoes,atingiu_limite
+Inicial,0.38039614474067895,300,300,True
+Final,0.39099337914257776,300,300,True

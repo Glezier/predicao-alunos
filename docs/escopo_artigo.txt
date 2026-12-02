@@ -1,0 +1,76 @@
+TRATAMENTOS REALIZADOS NOS DADOS
+
+- Leitura do CSV do Saeb 2023 (9º ano) em blocos de 100.000 linhas.
+- Seleção dos estudantes do Maranhão (ID_UF = 21).
+- Conversão de PROFICIENCIA_MT_SAEB para número.
+- Seleção dos registros com IN_PROFICIENCIA_MT = 1 e proficiência não ausente.
+- Seleção e renomeação de 11 entradas: faixa etária, moradores da casa,
+  escolaridade da mãe e do pai/responsáveis, computadores, celulares com
+  internet, Wi-Fi, mesa de estudo, escola pública, localização urbana/rural
+  e capital/interior.
+- Substituição de ".", "*" e texto vazio por valores ausentes nas entradas.
+- Verificação de IDs de aluno ausentes e repetidos: nenhum no recorte válido.
+- Identificação de valores extremos da proficiência pela regra de
+  1,5 intervalo interquartil, sem exclusão automática dos registros.
+- Análise das relações entre as entradas e a proficiência no treino,
+  com estatísticas por categoria e gráficos não ponderados.
+- Divisão por escola em treino, validação e teste, com semente 42 e sem
+  escolas compartilhadas: 53.223, 18.387 e 17.936 estudantes, respectivamente.
+- Separação das entradas (X) e da proficiência-alvo (y).
+- Substituição das entradas ausentes pela categoria "NAO_INFORMADO".
+- Aplicação de one-hot encoding às 11 entradas categóricas, gerando 49 colunas.
+- Ajuste do pré-processamento apenas no treino e aplicação na validação.
+- Treinamento de DummyRegressor (média) e regressão Ridge (alpha=1.0),
+  com pré-processamento integrado aos pipelines e ajustado apenas no treino.
+- Comparação na validação usando MAE, RMSE e R², sem pesos amostrais.
+  MAE adotado como métrica principal; teste mantido reservado.
+- Treinamento de Random Forest com 200 árvores, profundidade máxima 12,
+  mínimo de 20 amostras por folha e semente 42, usando o mesmo pré-processamento.
+- Avaliação na validação por MAE, RMSE e R² e comparação do MAE entre
+  treino e validação para investigar sobreajuste.
+- Treinamento de rede neural MLP com camadas de 64 e 32 neurônios,
+  regularização alpha=0.01, até 300 iterações e semente 42.
+- Padronização do alvo ajustada apenas no treino, com previsões
+  reconvertidas automaticamente para a escala Saeb.
+- Comparação com os demais modelos na validação por MAE, RMSE e R².
+- Rede neural atingiu 300 iterações sem convergir; resultado tratado
+  como experimento com limitação de otimização.
+- Busca de hiperparâmetros de Ridge e Random Forest com GridSearchCV,
+  usando MAE e GroupKFold de três divisões por escola apenas no treino.
+- Avaliação da configuração selecionada na validação externa,
+  mantendo o teste reservado.
+- Seleção de Ridge com alpha=0.1 pela validação cruzada por escola.
+- Reajuste dos quatro modelos em treino e validação reunidos,
+  mantendo as configurações previamente definidas.
+- Avaliação final no teste por MAE, RMSE e R² não ponderados,
+  sem utilizar o teste para escolher ou ajustar o modelo.
+- Estimativa de faixa empírica de erro por validação cruzada agrupada
+  por escola e avaliação de sua cobertura no teste, sem garantia individual.
+- Exportação das métricas de treinamento dos modelos nos ajustes
+  inicial e final, incluindo Ridge com alpha=1 e alpha=0.1.
+- Exportação das curvas de perda, perda final e número de épocas
+  da MLP nos treinamentos inicial e final.
+- Análise dos erros do Ridge no teste: erro absoluto e erro com sinal.
+- Comparação de MAE e erro médio por capital/interior, localização
+  urbana/rural e escola pública/privada, com contagem de estudantes.
+- Gráficos de observado versus previsto e erro por proficiência observada.
+- Importância por permutação das 11 entradas do Ridge no teste,
+  com 10 repetições e semente 42, medida pelo aumento do MAE.
+- Gráfico das importâncias com desvio entre embaralhamentos,
+  interpretadas como dependência preditiva, sem conclusão causal.
+- Persistência do pipeline completo de pré-processamento e Ridge com joblib.
+- Registro das entradas, versões e métricas em arquivo de metadados.
+- Verificação de equivalência das previsões após recarregar o pipeline.
+- Criação de página com formulário pra inserção de dados dos usuários.
+- Criação de testes automaztizados.
+- Inclusão dos fatores mais relevantes para o modelo na aplicação.
+- Exportação das tabelas de avaliação e das figuras para o artigo.
+- Estilização da aplicação em azul e branco e organização responsiva da interface.
+- Contextualização da previsão na escala Saeb, com identificação
+  da faixa estimada e tabela dos níveis para consulta.
+- Cálculo de médias ponderadas de referência por faixa etária e área
+  da escola, com contagem de estudantes e escolas.
+- Inclusão de médias históricas de referência na aplicação,
+  com identificação do grupo e alternativa para grupos pequenos.
+- Exibição de margem de erro na aplicação, com esclarecimento
+  sobre a ausência de garantia individual e teste dos limites apresentados.

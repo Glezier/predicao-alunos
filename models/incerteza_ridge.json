@@ -1,0 +1,10 @@
+{
+  "modelo": "Ridge",
+  "alpha_ridge": 0.1,
+  "metodo": "percentil_erro_absoluto_oof_por_escola",
+  "divisoes_cv": 5,
+  "percentil_referencia": 0.9,
+  "raio_pontos": 72.88553748092397,
+  "ponderado": false,
+  "garantia_cobertura_individual": false
+}

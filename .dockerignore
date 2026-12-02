@@ -1,0 +1,29 @@
+# Dados e ambientes locais
+data/
+.venv/
+venv/
+
+# Controle de versão e ferramentas de desenvolvimento
+.git/
+.agents/
+.codex/
+.aws/
+.vscode/
+
+# Notebook, documentos e resultados dos experimentos
+*.ipynb
+notebooks/
+docs/
+reports/
+
+# Arquivos temporários
+**/__pycache__/
+**/*.py[cod]
+**/.ipynb_checkpoints/
+.pytest_cache/
+*.log
+
+# Configurações privadas
+.env
+.env.*
+.streamlit/secrets.toml

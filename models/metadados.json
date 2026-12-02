@@ -1,0 +1,31 @@
+{
+  "modelo": "Ridge",
+  "alpha": 0.1,
+  "alvo": "PROFICIENCIA_MT_SAEB",
+  "entradas": [
+    "faixa_idade",
+    "moradores_casa",
+    "escolaridade_mae_responsavel",
+    "escolaridade_pai_responsavel",
+    "quantidade_computadores",
+    "quantidade_celulares_com_internet",
+    "wifi_casa",
+    "mesa_estudo",
+    "escola_publica",
+    "localizacao_escola",
+    "capital_interior"
+  ],
+  "recorte": "Saeb 2023 — Maranhão — 9º ano",
+  "semente": 42,
+  "versoes": {
+    "python": "3.12.3",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "metricas_teste": {
+    "MAE": 35.27733138804708,
+    "RMSE": 44.40295372321629,
+    "R2": 0.12421183612924036
+  }
+}
